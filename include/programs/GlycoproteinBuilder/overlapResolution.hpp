@@ -17,6 +17,7 @@ namespace gmml
         {
             uint64_t rngSeed;
             ulong persistCycles;
+            ulong randomizationCycles;
             ulong numberOfSamples;
             bool useInitialGlycositeResidueConformation;
             bool moveOverlappingSidechains;
@@ -25,6 +26,9 @@ namespace gmml
             bool forceGlycositeRotamerVariety;
             bool prepareForMD;
             bool writeOffFile;
+            bool enumerateOmegaConformers;
+            ulong omegaCycleMultiplier;
+            ulong persistCyclesAlternativeOmega;
         };
 
         void resolveOverlaps(

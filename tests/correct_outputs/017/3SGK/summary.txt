@@ -12,6 +12,7 @@ numberOfSamples                          1
 rngSeed                                  0       
 prepareForMD                             false   
 persistCycles                            2       
+randomizationCycles                      1       
 overlapRejectionThreshold                0.000000
 useInitialGlycositeResidueConformation   false   
 forceGlycositeRotamerVariety             false   
@@ -19,6 +20,10 @@ allowRotamerFallback                     true
 moveOverlappingSidechains                true    
 deleteUnresolvableGlycosites             false   
 ignoreHydrogen                           false   
+ignoreO6                                 false   
+enumerateOmegaConformers                 false   
+omegaCycleMultiplier                     3       
+persistCyclesAlternativeOmega            10      
 
 #### Structures ####
 

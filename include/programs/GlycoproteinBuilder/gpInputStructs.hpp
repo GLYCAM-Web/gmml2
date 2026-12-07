@@ -14,6 +14,7 @@ namespace gmml
         static const std::string proteinParameter = "Protein";
         static const std::string numberOfSamplesParameter = "numberOfSamples";
         static const std::string persistCyclesParameter = "persistCycles";
+        static const std::string randomizationCyclesParameter = "randomizationCycles";
         static const std::string useInitialGlycositeResidueConformationParameter =
             "useInitialGlycositeResidueConformation";
         static const std::string moveOverlappingSidechainsParameter = "moveOverlappingSidechains";
@@ -22,6 +23,10 @@ namespace gmml
         static const std::string forceGlycositeRotamerVarietyParameter = "forceGlycositeRotamerVariety";
         static const std::string overlapRejectionThresholdParameter = "overlapRejectionThreshold";
         static const std::string ignoreHydrogenParameter = "ignoreHydrogen";
+        static const std::string ignoreO6Parameter = "ignoreO6";
+        static const std::string enumerateOmegaConformersParameter = "enumerateOmegaConformers";
+        static const std::string omegaCycleMultiplierParameter = "omegaCycleMultiplier";
+        static const std::string persistCyclesAlternativeOmegaParameter = "persistCyclesAlternativeOmega";
         static const std::string seedParameter = "rngSeed";
         static const std::string prepareForMDParameter = "prepareForMD";
 
@@ -38,7 +43,9 @@ namespace gmml
             std::string substrateFileName = "Undefined"; // Program should throw if left as "Undefined".
             ulong numberOfSamples = 1;
             ulong persistCycles = 5;
+            ulong randomizationCycles = 1;
             bool ignoreHydrogen = false;
+            bool ignoreO6 = false;
             bool useInitialGlycositeResidueConformation = false;
             bool moveOverlappingSidechains = false;
             bool deleteSitesUntilResolved = false;
@@ -49,6 +56,15 @@ namespace gmml
             uint64_t seed = 0;
             bool MDprep = false;
             bool writeOffFile = false;
+            // For the default structure and every sample, also write each other gg/gt combination of
+            // alpha1-6 omegas. Each alternative sets that omega, then runs omegaCycleMultiplier times
+            // the input randomizationCycles and persistCyclesAlternativeOmega persist cycles, on that
+            // omega within the chosen rotamer range, on the linkage immediately before it, and on
+            // linkages beyond it. A chi1/chi2 linkage before the omega stays fixed, as do any earlier
+            // linkages. The alternative is rejected when overlaps remain.
+            bool enumerateOmegaConformers = false;
+            ulong omegaCycleMultiplier = 3;
+            ulong persistCyclesAlternativeOmega = 10;
             std::vector<GlycositeInput> glycositesInputVector; // No default, program will throw if uninitialized.
         };
 

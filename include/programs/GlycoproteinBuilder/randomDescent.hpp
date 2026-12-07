@@ -51,6 +51,10 @@ namespace gmml
             size_t)>
             GlycanShapeRandomizer;
 
+        typedef std::function<GlycanShapePreference(
+            pcg32& rng, const AssemblyData&, const assembly::Bounds&, size_t glycanId)>
+            FullGlycanDihedralRandomizer;
+
         GlycoproteinState randomDescent(
             pcg32& rng,
             const DihedralAngleDataTable& dihedralAngleDataTable,
@@ -62,7 +66,8 @@ namespace gmml
             const OverlapSettings& overlapSettings,
             const assembly::Graph& graph,
             const AssemblyData& data,
-            const GlycoproteinState& initialState);
+            const GlycoproteinState& initialState,
+            bool stopWhenResolved);
 
         std::vector<GlycanShapePreference> randomizeInitialShapePreference(
             pcg32& rng,
@@ -79,6 +84,7 @@ namespace gmml
             SidechainAdjustment adjustSidechains,
             SidechainAdjustment restoreSidechains,
             GlycanShapeRandomizer& randomizeShape,
+            FullGlycanDihedralRandomizer& randomizeAllDihedrals,
             const LinkageShapeSettings& shapeSettings,
             const std::vector<GlycanShapePreference>& initialPreference,
             const OverlapSettings& overlapSettings,
@@ -86,7 +92,10 @@ namespace gmml
             const AssemblyData& data,
             const MutableData& initialState,
             size_t persistCycles,
-            bool deleteSitesUntilResolved);
+            size_t randomizationCycles,
+            bool deleteSitesUntilResolved,
+            bool pursueOverlapTarget,
+            double acceptanceThreshold);
     } // namespace gpbuilder
 } // namespace gmml
 
