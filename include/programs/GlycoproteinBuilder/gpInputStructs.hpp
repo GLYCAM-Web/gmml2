@@ -42,16 +42,16 @@ namespace gmml
             std::string inputFileName;
             std::string substrateFileName = "Undefined"; // Program should throw if left as "Undefined".
             ulong numberOfSamples = 1;
-            ulong persistCycles = 5;
-            ulong randomizationCycles = 1;
+            ulong persistCycles = 10;
+            ulong randomizationCycles = 20;
             bool ignoreHydrogen = false;
             bool ignoreO6 = false;
             bool useInitialGlycositeResidueConformation = false;
             bool moveOverlappingSidechains = false;
             bool deleteSitesUntilResolved = false;
-            bool allowRotamerFallback = true;
-            bool forceGlycositeRotamerVariety = false;
-            double overlapRejectionThreshold = 0.0;
+            bool allowRotamerFallback = false;
+            bool forceGlycositeRotamerVariety = true;
+            double overlapRejectionThreshold = 50.0;
             bool isDeterministic = false;
             uint64_t seed = 0;
             bool MDprep = false;
