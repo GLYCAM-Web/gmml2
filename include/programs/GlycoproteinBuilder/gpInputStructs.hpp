@@ -51,7 +51,7 @@ namespace gmml
             bool deleteSitesUntilResolved = false;
             bool allowRotamerFallback = false;
             bool forceGlycositeRotamerVariety = true;
-            double overlapRejectionThreshold = 50.0;
+            double overlapRejectionThreshold = 20.0;
             bool isDeterministic = false;
             uint64_t seed = 0;
             bool MDprep = false;
@@ -63,7 +63,7 @@ namespace gmml
             // linkages beyond it. A chi1/chi2 linkage before the omega stays fixed, as do any earlier
             // linkages. The alternative is rejected when overlaps remain.
             bool enumerateOmegaConformers = false;
-            ulong omegaCycleMultiplier = 3;
+            ulong omegaCycleMultiplier = 1;
             ulong persistCyclesAlternativeOmega = 10;
             std::vector<GlycositeInput> glycositesInputVector; // No default, program will throw if uninitialized.
         };
