@@ -12,22 +12,22 @@ numberOfSamples                          1
 rngSeed                                  0       
 prepareForMD                             true    
 persistCycles                            5       
-randomizationCycles                      1       
+randomizationCycles                      20      
 overlapRejectionThreshold                0.000000
 useInitialGlycositeResidueConformation   false   
-forceGlycositeRotamerVariety             false   
-allowRotamerFallback                     true    
+forceGlycositeRotamerVariety             true    
+allowRotamerFallback                     false   
 moveOverlappingSidechains                false   
 deleteUnresolvableGlycosites             true    
 ignoreHydrogen                           false   
 ignoreO6                                 false   
 enumerateOmegaConformers                 false   
-omegaCycleMultiplier                     3       
+omegaCycleMultiplier                     1       
 persistCyclesAlternativeOmega            10      
 
 #### Structures ####
 
-Filename     | Status    | Highest Lennard-Jones potential | Failed glycosites | Deleted glycosites | Moved sidechains
-default                    0.004950                          A_24                                                     
-glycoprotein   deletions   0.000000                                              A_24 A_38                            
+Filename     | Status | Highest Lennard-Jones potential | Failed glycosites | Deleted glycosites | Moved sidechains
+default                 0.000000                                                                                   
+glycoprotein            0.000000                                                                                   
 
