@@ -86,6 +86,7 @@ namespace gmml
                  {seedParameter, std::to_string(seed)},
                  {prepareForMDParameter, boolStr(input.MDprep)},
                  {persistCyclesParameter, std::to_string(input.persistCycles)},
+                 {randomizationCyclesParameter, std::to_string(input.randomizationCycles)},
                  {overlapRejectionThresholdParameter, std::to_string(input.overlapRejectionThreshold)},
                  {useInitialGlycositeResidueConformationParameter,
                   boolStr(input.useInitialGlycositeResidueConformation)},
@@ -93,7 +94,11 @@ namespace gmml
                  {allowRotamerFallbackParameter, boolStr(input.allowRotamerFallback)},
                  {moveOverlappingSidechainsParameter, boolStr(input.moveOverlappingSidechains)},
                  {deleteIncompatibleSitesParameter, boolStr(input.deleteSitesUntilResolved)},
-                 {ignoreHydrogenParameter, boolStr(input.ignoreHydrogen)}}
+                 {ignoreHydrogenParameter, boolStr(input.ignoreHydrogen)},
+                 {ignoreO6Parameter, boolStr(input.ignoreO6)},
+                 {enumerateOmegaConformersParameter, boolStr(input.enumerateOmegaConformers)},
+                 {omegaCycleMultiplierParameter, std::to_string(input.omegaCycleMultiplier)},
+                 {persistCyclesAlternativeOmegaParameter, std::to_string(input.persistCyclesAlternativeOmega)}}
             };
 
             util::TextTable structureTable {

@@ -117,6 +117,10 @@ namespace gmml
                         {
                             gpInputs.persistCycles = parseUlong(value);
                         }
+                        else if (parameter == randomizationCyclesParameter)
+                        {
+                            gpInputs.randomizationCycles = parseUlong(value);
+                        }
                         else if (parameter == useInitialGlycositeResidueConformationParameter)
                         {
                             gpInputs.useInitialGlycositeResidueConformation = parseBool(value);
@@ -144,6 +148,22 @@ namespace gmml
                         else if (parameter == ignoreHydrogenParameter)
                         {
                             gpInputs.ignoreHydrogen = parseBool(value);
+                        }
+                        else if (parameter == ignoreO6Parameter)
+                        {
+                            gpInputs.ignoreO6 = parseBool(value);
+                        }
+                        else if (parameter == enumerateOmegaConformersParameter)
+                        {
+                            gpInputs.enumerateOmegaConformers = parseBool(value);
+                        }
+                        else if (parameter == omegaCycleMultiplierParameter)
+                        {
+                            gpInputs.omegaCycleMultiplier = parseUlong(value);
+                        }
+                        else if (parameter == persistCyclesAlternativeOmegaParameter)
+                        {
+                            gpInputs.persistCyclesAlternativeOmega = parseUlong(value);
                         }
                         else if (parameter == seedParameter)
                         {

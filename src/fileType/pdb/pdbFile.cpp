@@ -134,6 +134,7 @@ namespace gmml
                 if (options.inputType == modelsAsCoordinates)
                 { // want to pass in the whole block to assembly so it can read the extra coords
                     coordSectionCards.push_back("ENDMDL");
+                    includeCoordSection.push_back(true);
                 }
                 PdbData& data = file.data;
                 size_t assemblyId = 0;
