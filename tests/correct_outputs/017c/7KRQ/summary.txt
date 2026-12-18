@@ -7,21 +7,26 @@ Produced by GMML2 (https://github.com/GLYCAM-Web/gmml2) in test mode
 Filename: inputs/017.GlycoproteinBuilder/7KRQ.txt
 Protein: inputs/017.GlycoproteinBuilder/7KRQ.pdb
 
-Parameter                              | Value   
-numberOfSamples                          0       
-rngSeed                                  0       
-prepareForMD                             true    
-persistCycles                            5       
-overlapRejectionThreshold                0.000000
-useInitialGlycositeResidueConformation   false   
-moveOverlappingSidechains                false   
-deleteUnresolvableGlycosites             false   
-atomRadiiSource                          chimera 
-atomOverlapTolerance                     0.600000
-ignoreHydrogen                           false   
+Parameter                              | Value    
+numberOfSamples                          0        
+rngSeed                                  0        
+prepareForMD                             true     
+persistCycles                            5        
+randomizationCycles                      20       
+overlapRejectionThreshold                20.000000
+useInitialGlycositeResidueConformation   false    
+forceGlycositeRotamerVariety             true     
+allowRotamerFallback                     false    
+moveOverlappingSidechains                false    
+deleteUnresolvableGlycosites             false    
+ignoreHydrogen                           false    
+ignoreO6                                 false    
+enumerateOmegaConformers                 false    
+omegaCycleMultiplier                     1        
+persistCyclesAlternativeOmega            10       
 
 #### Structures ####
 
-Filename | Status | Highest atom overlap | Failed glycosites | Deleted glycosites | Moved sidechains
-default             0.002628               A_17 A_61                                                
+Filename | Status | Highest Lennard-Jones potential | Failed glycosites | Deleted glycosites | Moved sidechains
+default             19.993420                                                                                  
 
